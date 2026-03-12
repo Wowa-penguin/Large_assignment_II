@@ -1,21 +1,32 @@
+@card-color: #6c6c6c;
+@card-border-color: #575757;
+
 .card-body-main {
   display: grid;
   grid-template-rows: 90px 50px 50px;
-  justify-content: center;
   align-items: center;
 
-  border: solid 2px blue;
+  border-radius: 20px;
+  background-color: @card-color;
+  border: solid 2px @card-border-color;
   height: 200px;
-
-  h1 {
-    //
-  }
-
-  p {
-    //
-  }
+  width: 100%;
 
   img {
     justify-self: center;
+  }
+  .product-name {
+    border-top: solid 2px @card-border-color;
+    h1 {
+      font-weight: bold;
+      font-size: 16px;
+    }
+  }
+
+  .product-price {
+    border-top: solid 2px @card-border-color;
+    p {
+      font-size: 14px;
+    }
   }
 }
