@@ -1,17 +1,21 @@
-const BubblesDetailed = async ({
+import BubblesDetail from "@/components/BubblesDetail/bubblesDetail";
+import { Product } from "@/types/product";
+
+const BubblesDetailPage = async ({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) => {
   const { slug } = await params;
 
-  console.log(slug);
+  const data = await fetch(`http://localhost:3500/api/bubbles/${slug}`);
+  const product: Product = await data.json();
 
   return (
     <div>
-      <h1>Hello</h1>
+      <BubblesDetail product={product} />
     </div>
   );
 };
 
-export default BubblesDetailed;
+export default BubblesDetailPage;
