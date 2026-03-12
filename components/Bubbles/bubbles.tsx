@@ -1,6 +1,7 @@
 "use client";
 
 import { Product } from "@/types/product";
+import BubblesCard from "../BubblesCard/bubblesCard";
 import "./bubbles.css";
 
 interface BubblesProps {
@@ -9,9 +10,16 @@ interface BubblesProps {
 
 const Bubbles = ({ products }: BubblesProps) => {
   return (
-    <div>
+    <div className="products-grid-main">
       {products.map((product) => (
-        <p key={product.id}>{product.name}</p>
+        <BubblesCard
+          key={product.id}
+          id={product.id}
+          name={product.name}
+          description={product.description}
+          price={product.price}
+          image={product.image}
+        />
       ))}
     </div>
   );

@@ -1,0 +1,11 @@
+.card-body-main {
+  display: grid;
+  grid-template-rows: 90px 50px 50px;
+  justify-content: center;
+  align-items: center;
+  border: solid 2px blue;
+  height: 200px;
+}
+.card-body-main img {
+  justify-self: center;
+}
