@@ -1,9 +1,8 @@
 import Image from "next/image";
-import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
+// import { revalidatePath } from "next/cache";
+// import { cookies } from "next/headers";
 
 import { Product } from "@/types/product";
-import { CartItem } from "@/types/cartItem";
 
 export default async function BubblesDetailPage({
   params,
@@ -22,53 +21,19 @@ export default async function BubblesDetailPage({
 
   const product: Product = await res.json();
 
-  const addToCart = async (formData: FormData) => {
+  const addToCart = async () => {
     "use server";
 
-    const id = slug;
-    const type = "product";
-    const name = String(formData.get("name"));
-    const price = Number(formData.get("price"));
-
-    const cookieStore = await cookies();
-    const existingCart = cookieStore.get("cart")?.value;
-
-    let cart: CartItem[] = [];
-
-    if (existingCart) {
-      try {
-        cart = JSON.parse(existingCart);
-      } catch {
-        cart = [];
-      }
-    }
-
-    const existingItem = cart.find(
-      (item) => item.id === slug && item.type === type,
-    );
-
-    if (existingItem) {
-      existingItem.quantity += 1;
-    } else {
-      cart.push({
-        id,
-        type,
-        name,
-        price,
-        quantity: 1,
-      });
-    }
-
-    cookieStore.set("cart", JSON.stringify(cart), {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 7,
-      path: "/",
-    });
-
-    revalidatePath(`/bubbles/${slug}`);
-    revalidatePath("/cart");
+    const id = Number(slug);
+    const type = "bubbles";
+    // todo: add cart id
+    fetch("http://localhost:3500/api/cart/1", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id: id, type: type }),
+    }).then((response) => console.log(response.json()));
   };
 
   return (
@@ -79,9 +44,6 @@ export default async function BubblesDetailPage({
       <p className="text-3xl">{product.price} kr</p>
 
       <form action={addToCart}>
-        <input type="hidden" name="name" value={product.name} />
-        <input type="hidden" name="price" value={product.price} />
-
         <button
           type="submit"
           className="bg-blue-500 rounded-2xl p-2 text-white active:bg-blue-300 hover:cursor-pointer"

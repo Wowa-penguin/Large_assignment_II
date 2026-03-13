@@ -1,9 +1,8 @@
 import Image from "next/image";
 
-import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
+// import { revalidatePath } from "next/cache";
+// import { cookies } from "next/headers";
 
-import { CartItem } from "@/types/cartItem";
 import { Bundle } from "@/types/bundle";
 
 interface BundleCardProps {
@@ -14,56 +13,18 @@ const BundleCard = ({ bundle }: BundleCardProps) => {
   const addToCart = async (fromData: FormData) => {
     "use server";
 
-    const id = String(fromData.get("id"));
-    const type = "bundle";
-    const name = String(fromData.get("name"));
-    const price = Number(fromData.get("price"));
+    const id = Number(fromData.get("id"));
+    const type = "bundles";
 
-    const cookieStore = await cookies();
-    const existingCart = cookieStore.get("cart")?.value;
-
-    let cart: CartItem[] = [];
-
-    if (existingCart) {
-      try {
-        cart = JSON.parse(existingCart);
-      } catch {
-        cart = [];
-      }
-    }
-
-    const existingItem = cart.find(
-      (item) => item.id === id && item.type === type,
-    );
-
-    if (existingItem) {
-      existingItem.quantity += 1;
-    } else {
-      cart.push({
-        id,
-        type,
-        name,
-        price,
-        quantity: 1,
-      });
-    }
-
-    cookieStore.set("cart", JSON.stringify(cart), {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 7,
-      path: "/",
-    });
-
-    revalidatePath(`/bundle`);
-    revalidatePath("/cart");
+    // todo: add cart id
+    fetch("http://localhost:3500/api/cart/1", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id: id, type: type }),
+    }).then((response) => console.log(response.json()));
   };
-
-  let calculatePrice: number = 0;
-  bundle.products?.forEach((product) => {
-    calculatePrice += product.price;
-  });
 
   return (
     <div
@@ -86,8 +47,6 @@ const BundleCard = ({ bundle }: BundleCardProps) => {
       </div>
       <form action={addToCart}>
         <input type="hidden" name="id" value={bundle.id} />
-        <input type="hidden" name="name" value={bundle.name} />
-        <input type="hidden" name="price" value={calculatePrice} />
 
         <button
           type="submit"
