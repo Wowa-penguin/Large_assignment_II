@@ -35,4 +35,21 @@ const addToLocalStore = (itemObject: Store) => {
   }
 };
 
-export { getLoocalStore, addToLocalStore };
+const updateLocalStore = (updateObject: Store) => {
+  const store: Store[] | null = getLoocalStore();
+  if (store)
+    store
+      .filter(
+        (data) =>
+          data.id === updateObject.id && data.type === updateObject.type,
+      )
+      .map((item) => {
+        item.quantity = updateObject.quantity;
+      });
+
+  const toJsonString = JSON.stringify(store);
+  localStorage.removeItem("items");
+  localStorage.setItem("items", toJsonString);
+};
+
+export { getLoocalStore, addToLocalStore, updateLocalStore };

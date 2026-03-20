@@ -4,9 +4,12 @@ import { useState, useEffect } from "react";
 
 import BubblesEndpoint from "@/api/bubblesEndpoint";
 import BundlesEndpoint from "@/api/bundlesEndpoint";
-import { getLoocalStore } from "@/utils/localStoreData";
+import { getLoocalStore, updateLocalStore } from "@/utils/localStoreData";
 import { Product } from "@/types/product";
 import { Bundle } from "@/types/bundle";
+import Loading from "@/components/Loading/loading";
+import BubbleCartCard from "@/components/CartCards/bubblesCartCard";
+import BundleCartCard from "@/components/CartCards/bundleCartCard";
 
 export default function CartPage() {
   const [products, setProducts] = useState<Product[]>();
@@ -20,12 +23,18 @@ export default function CartPage() {
 
         if (getLocalData?.length) {
           const bundlePromises = getLocalData
-            .filter((item) => item.type === "Bundle")
-            .map(async (item) => {
-              const bundle = await BundlesEndpoint(item.id);
+            .filter((localItem) => localItem.type === "Bundle")
+            .map(async (localItem) => {
+              const bundle = await BundlesEndpoint(localItem.id);
+              const products = await Promise.all(
+                bundle.items.map(async (productId: number) => {
+                  return await BubblesEndpoint(productId.toString());
+                }),
+              );
               return {
                 ...bundle,
-                quantity: item.quantity,
+                products,
+                quantity: localItem.quantity,
               };
             });
 
@@ -55,25 +64,49 @@ export default function CartPage() {
     load();
   }, []);
 
+  const setNewQuantity = (newQuantity: number, id: number, type: string) => {
+    const getLocalData = getLoocalStore();
+    getLocalData
+      ?.filter((data) => data.type === type && Number(data.id) === id)
+      .map((item) => {
+        updateLocalStore({ ...item, quantity: newQuantity });
+      });
+  };
+
   return (
-    <div>
+    <div className="p-4">
+      <h1 className="text-5xl mb-5">Cart</h1>
       {loading ? (
-        <h1>Loading</h1>
+        <Loading />
       ) : (
-        <>
-          {products?.map((product) => (
-            <p key={product.id}>
-              {product.name}
-              {product.quantity}
-            </p>
-          ))}
-          {bundles?.map((bundle) => (
-            <p key={bundle.id}>
-              {bundle.name}
-              {bundle.quantity}
-            </p>
-          ))}
-        </>
+        <div className="grid grid-rows-2 gap-3.5">
+          <div className="row-start-1 grid gap-1">
+            {products?.map((product) => (
+              <BubbleCartCard
+                key={product.id}
+                id={product.id}
+                name={product.name}
+                description={product.description}
+                price={product.price}
+                image={product.image}
+                quantity={product.quantity}
+                onQuantityChange={setNewQuantity}
+              />
+            ))}
+          </div>
+          <div className="row-start-2">
+            {bundles?.map((bundle) => (
+              <BundleCartCard
+                key={bundle.id}
+                id={bundle.id}
+                name={bundle.name}
+                products={bundle.products}
+                quantity={bundle.quantity}
+                onQuantityChange={setNewQuantity}
+              />
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );
