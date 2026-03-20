@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { useState } from "react";
+
 import { Product } from "@/types/product";
 import AddAndSubtract from "./addAndSubtract";
 
@@ -17,6 +19,7 @@ const BundleCartCard = ({
   quantity,
   onQuantityChange,
 }: BundleCartCardProps) => {
+  const [count, setCount] = useState<number>(quantity);
   const price = products?.reduce((sum, product) => sum + product.price, 0) ?? 0;
 
   return (
@@ -41,12 +44,15 @@ const BundleCartCard = ({
         </div>
       </div>
 
-      <p className="text-white font-medium text-sm sm:text-base">{price} kr</p>
+      <p className="text-white font-medium text-sm sm:text-base">
+        {price * count} kr
+      </p>
 
       <AddAndSubtract
-        quantity={quantity}
         id={id}
         type={"Bundle"}
+        count={count}
+        setCount={setCount}
         onQuantityChange={onQuantityChange}
       />
     </div>

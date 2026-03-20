@@ -1,20 +1,18 @@
-import { useState } from "react";
-
 interface AddAndSubtractProps {
-  quantity: number;
   id: number;
   type: string;
+  count: number;
+  setCount: (newCount: number) => void;
   onQuantityChange: (newQuantity: number, id: number, type: string) => void;
 }
 
 const AddAndSubtract = ({
-  quantity,
   id,
   type,
+  count,
+  setCount,
   onQuantityChange,
 }: AddAndSubtractProps) => {
-  const [count, setCount] = useState<number>(quantity);
-
   const handleQuantity = (clickType: string) => {
     if (clickType === "-" && count > 0) {
       setCount(count - 1);

@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { useState } from "react";
+
 import AddAndSubtract from "./addAndSubtract";
 
 interface BubbleCartCardProps {
@@ -22,6 +24,8 @@ const BubbleCartCard = ({
 }: BubbleCartCardProps) => {
   if (!quantity) quantity = 1;
 
+  const [count, setCount] = useState<number>(quantity);
+
   return (
     <div className="flex items-center justify-between w-full max-w-xl p-4 rounded-2xl bg-zinc-800 border border-zinc-700 shadow-sm">
       <div className="flex items-center gap-4">
@@ -41,12 +45,13 @@ const BubbleCartCard = ({
         </div>
       </div>
 
-      <p className="text-white font-medium">{price} kr</p>
+      <p className="text-white font-medium">{price * count} kr</p>
 
       <AddAndSubtract
-        quantity={quantity}
         id={id}
         type={"Bubble"}
+        count={count}
+        setCount={setCount}
         onQuantityChange={onQuantityChange}
       />
     </div>
