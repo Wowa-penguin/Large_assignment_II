@@ -11,7 +11,7 @@ const LocalStorageAddButton = ({ id, type }: LocalStorageAddButtonProps) => {
   const addItem = () => {
     const sId = id?.toString();
     if (typeof sId !== "string") return; // add error handle
-    const itemObject = { id: sId, type: type };
+    const itemObject = { id: sId, type: type, quantity: 1 };
     addToLocalStore(itemObject);
   };
   return (

@@ -5,4 +5,5 @@ export interface Bundle {
   name: string;
   items: number[];
   products?: Product[];
+  quantity: number;
 }

@@ -17,17 +17,32 @@ export default function CartPage() {
     async function load() {
       try {
         const getLocalData = getLoocalStore();
-        if (getLocalData) {
+
+        if (getLocalData?.length) {
           const bundlePromises = getLocalData
-            .filter((data) => data.type === "Bundle")
-            .map((data) => BundlesEndpoint(data.id));
+            .filter((item) => item.type === "Bundle")
+            .map(async (item) => {
+              const bundle = await BundlesEndpoint(item.id);
+              return {
+                ...bundle,
+                quantity: item.quantity,
+              };
+            });
+
           const bundleData = await Promise.all(bundlePromises);
           setBundles(bundleData);
 
-          const productsPromise = getLocalData
-            .filter((data) => data.type === "Bubble")
-            .map((data) => BubblesEndpoint(data.id));
-          const productData = await Promise.all(productsPromise);
+          const productPromises = getLocalData
+            .filter((item) => item.type === "Bubble")
+            .map(async (item) => {
+              const product = await BubblesEndpoint(item.id);
+              return {
+                ...product,
+                quantity: item.quantity,
+              };
+            });
+
+          const productData = await Promise.all(productPromises);
           setProducts(productData);
         }
       } catch (err) {
@@ -36,6 +51,7 @@ export default function CartPage() {
         setLoading(false);
       }
     }
+
     load();
   }, []);
 
@@ -46,10 +62,16 @@ export default function CartPage() {
       ) : (
         <>
           {products?.map((product) => (
-            <p key={product.id}>{product.name}</p>
+            <p key={product.id}>
+              {product.name}
+              {product.quantity}
+            </p>
           ))}
           {bundles?.map((bundle) => (
-            <p key={bundle.id}>{bundle.name}</p>
+            <p key={bundle.id}>
+              {bundle.name}
+              {bundle.quantity}
+            </p>
           ))}
         </>
       )}
