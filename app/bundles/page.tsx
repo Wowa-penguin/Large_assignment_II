@@ -15,7 +15,7 @@ export default async function Bundles() {
     if (relevantProducts) bundle.products = relevantProducts;
   });
   return (
-    <div className="grid grid-cols-3 gap-2 ml-3 mr-3">
+    <div className="grid grid-cols-3 gap-2 ml-3 mr-3 mt-5">
       {bundles.map((bundle) => (
         <div key={bundle.id}>
           <BundleCard bundle={bundle} />

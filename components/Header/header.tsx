@@ -2,11 +2,38 @@ import Link from "next/link";
 
 const Header = () => {
   return (
-    <header className="w-100% h-20 bg-cyan-800 mb-4 grid grid-cols-4 ">
-      <Link href={"/"}>Home</Link>
-      <Link href={"/bundles"}>bundles</Link>
-      <Link href={"/bubbles"}>bubbles</Link>
-      <Link href={"/cart"}>cart</Link>
+    <header className="w-full border-b border-zinc-700 bg-zinc-900">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+        <Link
+          href="/"
+          className="text-lg font-bold text-white hover:text-blue-400 transition"
+        >
+          BubbleShop
+        </Link>
+
+        <nav className="flex items-center gap-6 text-sm font-medium">
+          <Link
+            href="/bundles"
+            className="text-zinc-300 hover:text-white transition"
+          >
+            Bundles
+          </Link>
+
+          <Link
+            href="/bubbles"
+            className="text-zinc-300 hover:text-white transition"
+          >
+            Bubbles
+          </Link>
+
+          <Link
+            href="/cart"
+            className="relative text-zinc-300 hover:text-white transition"
+          >
+            Cart
+          </Link>
+        </nav>
+      </div>
     </header>
   );
 };
