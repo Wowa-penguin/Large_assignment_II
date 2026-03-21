@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 import BubblesEndpoint from "@/api/bubblesEndpoint";
 import BundlesEndpoint from "@/api/bundlesEndpoint";
@@ -20,12 +21,15 @@ import BubbleCartCard from "@/components/CartCards/bubblesCartCard";
 import BundleCartCard from "@/components/CartCards/bundleCartCard";
 
 export default function CartPage() {
+  const router = useRouter();
+
   const [products, setProducts] = useState<Product[]>();
   const [bundles, setBundles] = useState<Bundle[]>();
   const [loading, setLoading] = useState<boolean>(true);
   const [total, setTotal] = useState<number>(0);
 
   useEffect(() => {
+    // todo: implement in layout with useContext
     async function load() {
       try {
         const getLocalData = getLocalStore();
@@ -133,6 +137,10 @@ export default function CartPage() {
     }
   };
 
+  const handleRedirectToCheckout = () => {
+    router.push("/checkout/delivery");
+  };
+
   return (
     <div className="p-4">
       <h1 className="text-5xl mb-5">Cart</h1>
@@ -178,7 +186,10 @@ export default function CartPage() {
               <p className="text-2xl font-bold text-white">{total} kr</p>
             </div>
 
-            <button className="mt-2 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition active:scale-95 shadow">
+            <button
+              onClick={handleRedirectToCheckout}
+              className="mt-2 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition active:scale-95 shadow"
+            >
               Go to Checkout
             </button>
           </div>

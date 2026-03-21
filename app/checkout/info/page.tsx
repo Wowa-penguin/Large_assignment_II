@@ -10,10 +10,6 @@ export default function CheckoutInfoPage() {
     return;
   }
 
-  const { testBool, setTestBool } = context;
-
-  console.log(testBool);
-
   return (
     <div>
       <h1>Checkout Info Page</h1>
