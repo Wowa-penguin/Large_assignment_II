@@ -52,4 +52,22 @@ const updateLocalStore = (updateObject: Store) => {
   localStorage.setItem("items", toJsonString);
 };
 
-export { getLoocalStore, addToLocalStore, updateLocalStore };
+const removeItemFromLocalStore = (removeObject: Store) => {
+  const store: Store[] | null = getLoocalStore();
+  let newstore: Store[];
+  if (store) {
+    newstore = store.filter(
+      (data) => data.id !== removeObject.id || data.type !== removeObject.type,
+    );
+    const toJsonString = JSON.stringify(newstore);
+    localStorage.removeItem("items");
+    localStorage.setItem("items", toJsonString);
+  }
+};
+
+export {
+  getLoocalStore,
+  addToLocalStore,
+  updateLocalStore,
+  removeItemFromLocalStore,
+};

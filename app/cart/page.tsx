@@ -4,7 +4,11 @@ import { useState, useEffect } from "react";
 
 import BubblesEndpoint from "@/api/bubblesEndpoint";
 import BundlesEndpoint from "@/api/bundlesEndpoint";
-import { getLoocalStore, updateLocalStore } from "@/utils/localStoreData";
+import {
+  getLoocalStore,
+  updateLocalStore,
+  removeItemFromLocalStore,
+} from "@/utils/localStoreData";
 import { Product } from "@/types/product";
 import { Bundle } from "@/types/bundle";
 import Loading from "@/components/Loading/loading";
@@ -69,7 +73,16 @@ export default function CartPage() {
     getLocalData
       ?.filter((data) => data.type === type && Number(data.id) === id)
       .map((item) => {
-        updateLocalStore({ ...item, quantity: newQuantity });
+        if (newQuantity > 0)
+          updateLocalStore({ ...item, quantity: newQuantity });
+        else if (newQuantity === -1) {
+          removeItemFromLocalStore(item);
+          if (type === "Bubble") {
+            setProducts(products?.filter((products) => products.id !== id));
+          } else if (type === "Bundle") {
+            setBundles(bundles?.filter((bundle) => bundle.id !== id));
+          }
+        }
       });
   };
 

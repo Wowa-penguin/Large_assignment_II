@@ -22,8 +22,7 @@ const BubbleCartCard = ({
   quantity,
   onQuantityChange,
 }: BubbleCartCardProps) => {
-  if (!quantity) quantity = 1;
-
+  if (!quantity || quantity < 0) quantity = 1;
   const [count, setCount] = useState<number>(quantity);
 
   return (
