@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 import AddAndSubtract from "./addAndSubtract";
+import { CartItemType } from "@/types/cart";
 
 interface BubbleCartCardProps {
   id: number;
@@ -10,7 +11,11 @@ interface BubbleCartCardProps {
   price: number;
   image: string;
   quantity?: number;
-  onQuantityChange: (newQuantity: number, id: number, type: string) => void;
+  onQuantityChange: (
+    newQuantity: number,
+    id: number,
+    type: CartItemType,
+  ) => void;
 }
 
 const BubbleCartCard = ({
@@ -48,7 +53,7 @@ const BubbleCartCard = ({
 
       <AddAndSubtract
         id={id}
-        type={"Bubble"}
+        type={CartItemType.Bubble}
         count={count}
         setCount={setCount}
         onQuantityChange={onQuantityChange}

@@ -4,13 +4,17 @@ import { useState, useEffect } from "react";
 
 import BubblesEndpoint from "@/api/bubblesEndpoint";
 import BundlesEndpoint from "@/api/bundlesEndpoint";
+
 import {
-  getLoocalStore,
+  getLocalStore,
   updateLocalStore,
   removeItemFromLocalStore,
 } from "@/utils/localStoreData";
+
 import { Product } from "@/types/product";
 import { Bundle } from "@/types/bundle";
+import { CartItemType } from "@/types/cart";
+
 import Loading from "@/components/Loading/loading";
 import BubbleCartCard from "@/components/CartCards/bubblesCartCard";
 import BundleCartCard from "@/components/CartCards/bundleCartCard";
@@ -24,11 +28,11 @@ export default function CartPage() {
   useEffect(() => {
     async function load() {
       try {
-        const getLocalData = getLoocalStore();
+        const getLocalData = getLocalStore();
 
         if (getLocalData?.length) {
           const bundlePromises = getLocalData
-            .filter((localItem) => localItem.type === "Bundle")
+            .filter((localItem) => localItem.type === CartItemType.Bundle)
             .map(async (localItem) => {
               const bundle = await BundlesEndpoint(localItem.id);
               const products = await Promise.all(
@@ -47,7 +51,7 @@ export default function CartPage() {
           setBundles(bundleData);
 
           const productPromises = getLocalData
-            .filter((item) => item.type === "Bubble")
+            .filter((item) => item.type === CartItemType.Bubble)
             .map(async (item) => {
               const product = await BubblesEndpoint(item.id);
               return {
@@ -86,39 +90,47 @@ export default function CartPage() {
     setTotal(cost);
   }, [products, bundles]);
 
-  const setNewQuantity = (newQuantity: number, id: number, type: string) => {
-    const getLocalData = getLoocalStore();
-    getLocalData
-      ?.filter((data) => data.type === type && Number(data.id) === id)
-      .map((item) => {
-        if (newQuantity > 0) {
-          updateLocalStore({ ...item, quantity: newQuantity });
-          if (type === "Bubble") {
-            setProducts((prevProducts) =>
-              prevProducts?.map((product) =>
-                product.id === id
-                  ? { ...product, quantity: newQuantity }
-                  : product,
-              ),
-            );
-          } else if (type === "Bundle") {
-            setBundles((prevBundles) =>
-              prevBundles?.map((bundle) =>
-                bundle.id === id
-                  ? { ...bundle, quantity: newQuantity }
-                  : bundle,
-              ),
-            );
-          }
-        } else if (newQuantity === -1) {
-          removeItemFromLocalStore(item);
-          if (type === "Bubble") {
-            setProducts(products?.filter((products) => products.id !== id));
-          } else if (type === "Bundle") {
-            setBundles(bundles?.filter((bundle) => bundle.id !== id));
-          }
-        }
-      });
+  const setNewQuantity = (
+    newQuantity: number,
+    id: number,
+    type: CartItemType,
+  ) => {
+    const localData = getLocalStore();
+    const item = localData?.find(
+      (data) => data.type === type && Number(data.id) === id,
+    );
+
+    if (!item) return;
+
+    if (newQuantity > 0) {
+      updateLocalStore({ ...item, quantity: newQuantity });
+
+      if (type === CartItemType.Bubble) {
+        setProducts((prev) =>
+          prev?.map((product) =>
+            product.id === id ? { ...product, quantity: newQuantity } : product,
+          ),
+        );
+      } else {
+        setBundles((prev) =>
+          prev?.map((bundle) =>
+            bundle.id === id ? { ...bundle, quantity: newQuantity } : bundle,
+          ),
+        );
+      }
+
+      return;
+    }
+
+    if (newQuantity === -1) {
+      removeItemFromLocalStore(item);
+
+      if (type === "Bubble") {
+        setProducts((prev) => prev?.filter((product) => product.id !== id));
+      } else {
+        setBundles((prev) => prev?.filter((bundle) => bundle.id !== id));
+      }
+    }
   };
 
   return (

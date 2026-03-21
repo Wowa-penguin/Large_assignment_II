@@ -1,11 +1,16 @@
 import { useState } from "react";
+import { CartItemType } from "@/types/cart";
 
 interface AddAndSubtractProps {
   id: number;
-  type: string;
+  type: CartItemType;
   count: number;
   setCount: (newCount: number) => void;
-  onQuantityChange: (newQuantity: number, id: number, type: string) => void;
+  onQuantityChange: (
+    newQuantity: number,
+    id: number,
+    type: CartItemType,
+  ) => void;
 }
 
 const AddAndSubtract = ({

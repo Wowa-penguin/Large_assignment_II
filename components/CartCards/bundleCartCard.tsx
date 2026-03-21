@@ -3,13 +3,18 @@ import { useState } from "react";
 
 import { Product } from "@/types/product";
 import AddAndSubtract from "./addAndSubtract";
+import { CartItemType } from "@/types/cart";
 
 interface BundleCartCardProps {
   id: number;
   name: string;
   products?: Product[];
   quantity: number;
-  onQuantityChange: (newQuantity: number, id: number, type: string) => void;
+  onQuantityChange: (
+    newQuantity: number,
+    id: number,
+    type: CartItemType,
+  ) => void;
 }
 
 const BundleCartCard = ({
@@ -50,7 +55,7 @@ const BundleCartCard = ({
 
       <AddAndSubtract
         id={id}
-        type={"Bundle"}
+        type={CartItemType.Bundle}
         count={count}
         setCount={setCount}
         onQuantityChange={onQuantityChange}

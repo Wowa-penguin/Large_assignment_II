@@ -1,6 +1,6 @@
 import Store from "@/types/store";
 
-const getLoocalStore = (): Store[] | null => {
+const getLocalStore = (): Store[] | null => {
   const stringJsonData = localStorage.getItem("items");
 
   if (typeof stringJsonData != "string") {
@@ -11,7 +11,7 @@ const getLoocalStore = (): Store[] | null => {
 };
 
 const addToLocalStore = (itemObject: Store) => {
-  const store: Store[] | null = getLoocalStore();
+  const store: Store[] | null = getLocalStore();
   let inStore = false;
 
   if (!store) {
@@ -36,7 +36,7 @@ const addToLocalStore = (itemObject: Store) => {
 };
 
 const updateLocalStore = (updateObject: Store) => {
-  const store: Store[] | null = getLoocalStore();
+  const store: Store[] | null = getLocalStore();
   if (store)
     store
       .filter(
@@ -53,7 +53,7 @@ const updateLocalStore = (updateObject: Store) => {
 };
 
 const removeItemFromLocalStore = (removeObject: Store) => {
-  const store: Store[] | null = getLoocalStore();
+  const store: Store[] | null = getLocalStore();
   let newstore: Store[];
   if (store) {
     newstore = store.filter(
@@ -66,7 +66,7 @@ const removeItemFromLocalStore = (removeObject: Store) => {
 };
 
 export {
-  getLoocalStore,
+  getLocalStore,
   addToLocalStore,
   updateLocalStore,
   removeItemFromLocalStore,
