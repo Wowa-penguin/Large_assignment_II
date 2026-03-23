@@ -50,89 +50,106 @@ export default function CheckoutInfoPage() {
   };
 
   return (
-    <div>
+    <div className="p-5 rounded-2xl bg-zinc-800 border border-zinc-700 shadow-md">
       {deliveryOption === DeliveryOptions.Delivered ? (
-        <div>
-          <form onSubmit={handleFormSubmit}>
-            <div>
-              <label htmlFor="name">Name</label>
+        <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
+          <p className="text-lg font-semibold text-white">Delivery Details</p>
+
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1">
+              <label className="text-sm text-zinc-400">Name</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                className="px-3 py-2 rounded-md bg-zinc-700 text-white border border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-            <div>
-              <label htmlFor="address">Address</label>
+
+            <div className="flex flex-col gap-1">
+              <label className="text-sm text-zinc-400">Address</label>
               <input
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
+                className="px-3 py-2 rounded-md bg-zinc-700 text-white border border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-            <div>
-              <label htmlFor="city">City</label>
+
+            <div className="flex flex-col gap-1">
+              <label className="text-sm text-zinc-400">City</label>
               <input
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
+                className="px-3 py-2 rounded-md bg-zinc-700 text-white border border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-            <div>
-              <label htmlFor="telephone">Telephone</label>
+
+            <div className="flex flex-col gap-1">
+              <label className="text-sm text-zinc-400">Telephone</label>
               <input
                 type="text"
                 value={telephone}
                 onChange={(e) => setTelephone(e.target.value)}
+                className="px-3 py-2 rounded-md bg-zinc-700 text-white border border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-            <div>
-              <label htmlFor="postal">Postal</label>
+
+            <div className="flex flex-col gap-1">
+              <label className="text-sm text-zinc-400">Postal</label>
               <input
                 type="text"
                 value={postal}
                 onChange={(e) => setPostal(e.target.value)}
+                className="px-3 py-2 rounded-md bg-zinc-700 text-white border border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
+          </div>
 
-            <button type="submit">Submit</button>
-          </form>
-        </div>
-      ) : DeliveryOptions.Pickup ? (
-        <div>
-          <form onSubmit={handleFormSubmit}>
-            <div>
-              <label htmlFor="name">Name</label>
+          <button
+            type="submit"
+            className="mt-2 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition active:scale-95 shadow"
+          >
+            Submit
+          </button>
+        </form>
+      ) : deliveryOption === DeliveryOptions.Pickup ? (
+        <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
+          <p className="text-lg font-semibold text-white">Pickup Details</p>
+
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1">
+              <label className="text-sm text-zinc-400">Name</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                className="px-3 py-2 rounded-md bg-zinc-700 text-white border border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-            <div>
-              <label htmlFor="telephone">Telephone</label>
+
+            <div className="flex flex-col gap-1">
+              <label className="text-sm text-zinc-400">Telephone</label>
               <input
                 type="text"
                 value={telephone}
                 onChange={(e) => setTelephone(e.target.value)}
+                className="px-3 py-2 rounded-md bg-zinc-700 text-white border border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-            <button type="submit">Submit</button>
-          </form>
-        </div>
+          </div>
+
+          <button
+            type="submit"
+            className="mt-2 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition active:scale-95 shadow"
+          >
+            Submit
+          </button>
+        </form>
       ) : (
-        <div>Error</div>
+        <div className="text-red-500">Error</div>
       )}
     </div>
   );
 }
-
-/*
-If he decides to have it delivered, the next page (/checkout/info) will ask to
-input the following information: name, address, city, telephone and postal
-code
-
-
-5. If he decides to arrange a store-pickup, the next page (/checkout/info) will
-ask to input only the name and telephone
-*/

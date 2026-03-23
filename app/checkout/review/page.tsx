@@ -33,38 +33,108 @@ export default function ReviewPage() {
   return (
     <div className="grid grid-cols-2 gap-5 mt-5 mr-5 ml-5">
       {deliveryOption === DeliveryOptions.Delivered && userFormData ? (
-        <div className="p-5 rounded-2xl bg-zinc-800 border border-zinc-700 shadow-md flex flex-col gap-4">
-          <p className="text-3xl font-semibold text-white">
-            {userFormData.name}
-          </p>
-          <p className="text-3xl font-semibold text-white">
-            {userFormData.address}
-          </p>
-          <p className="text-3xl font-semibold text-white">
-            {userFormData.city}
-          </p>
-          <p className="text-3xl font-semibold text-white">
-            {userFormData.telephone}
-          </p>
-          <p className="text-3xl font-semibold text-white">
-            {userFormData.postal}
-          </p>
+        <div className="h-fit p-6 rounded-2xl bg-zinc-800 border border-zinc-700 shadow-md flex flex-col gap-5">
+          <div className="border-b border-zinc-700 pb-4">
+            <p className="text-2xl font-semibold text-white">
+              Delivery Details
+            </p>
+            <p className="text-sm text-zinc-400 mt-1">
+              Please review your information before confirming.
+            </p>
+          </div>
 
-          <form action={confirmOrderAction}>
-            <button type="submit">confirm</button>
+          <div className="flex flex-col gap-3">
+            <div>
+              <p className="text-xs uppercase tracking-wide text-zinc-500">
+                Name
+              </p>
+              <p className="text-lg text-white font-medium">
+                {userFormData.name}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs uppercase tracking-wide text-zinc-500">
+                Address
+              </p>
+              <p className="text-lg text-white font-medium">
+                {userFormData.address}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs uppercase tracking-wide text-zinc-500">
+                City
+              </p>
+              <p className="text-lg text-white font-medium">
+                {userFormData.city}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs uppercase tracking-wide text-zinc-500">
+                Telephone
+              </p>
+              <p className="text-lg text-white font-medium">
+                {userFormData.telephone}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs uppercase tracking-wide text-zinc-500">
+                Postal
+              </p>
+              <p className="text-lg text-white font-medium">
+                {userFormData.postal}
+              </p>
+            </div>
+          </div>
+
+          <form action={confirmOrderAction} className="pt-2">
+            <button
+              type="submit"
+              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition active:scale-95 shadow"
+            >
+              Confirm Order
+            </button>
           </form>
         </div>
       ) : deliveryOption === DeliveryOptions.Pickup && userFormData ? (
-        <div className="p-5 rounded-2xl bg-zinc-800 border border-zinc-700 shadow-md flex flex-col gap-4">
-          <p className="text-3xl font-semibold text-white">
-            {userFormData.name}
-          </p>
-          <p className="text-3xl font-semibold text-white">
-            {userFormData.telephone}
-          </p>
+        <div className="h-fit p-6 rounded-2xl bg-zinc-800 border border-zinc-700 shadow-md flex flex-col gap-5">
+          <div className="border-b border-zinc-700 pb-4">
+            <p className="text-2xl font-semibold text-white">Pickup Details</p>
+            <p className="text-sm text-zinc-400 mt-1">
+              Please review your information before confirming.
+            </p>
+          </div>
 
-          <form action={confirmOrderAction}>
-            <button type="submit">confirm</button>
+          <div className="flex flex-col gap-3">
+            <div>
+              <p className="text-xs uppercase tracking-wide text-zinc-500">
+                Name
+              </p>
+              <p className="text-lg text-white font-medium">
+                {userFormData.name}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs uppercase tracking-wide text-zinc-500">
+                Telephone
+              </p>
+              <p className="text-lg text-white font-medium">
+                {userFormData.telephone}
+              </p>
+            </div>
+          </div>
+
+          <form action={confirmOrderAction} className="pt-2">
+            <button
+              type="submit"
+              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium transition active:scale-95 shadow"
+            >
+              Confirm Order
+            </button>
           </form>
         </div>
       ) : (
