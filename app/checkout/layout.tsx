@@ -17,6 +17,7 @@ import { Product } from "@/types/product";
 import { Bundle } from "@/types/bundle";
 import { CartItemType } from "@/types/cart";
 import { DeliveryOptions } from "@/types/dilivery";
+import { UserFormData } from "@/types/user";
 
 interface CheckoutContextType {
   products: Product[] | undefined;
@@ -27,6 +28,8 @@ interface CheckoutContextType {
   setLoading: Dispatch<SetStateAction<boolean>>;
   deliveryOption: DeliveryOptions;
   setDeliveryOption: Dispatch<SetStateAction<DeliveryOptions>>;
+  userFormData: UserFormData | undefined;
+  setUserFormData: Dispatch<SetStateAction<UserFormData | undefined>>;
 }
 
 export const CheckoutContext = createContext<CheckoutContextType | null>(null);
@@ -42,6 +45,7 @@ export default function CheckoutLayout({
   const [deliveryOption, setDeliveryOption] = useState<DeliveryOptions>(
     DeliveryOptions.NotSet,
   );
+  const [userFormData, setUserFormData] = useState<UserFormData>();
 
   useEffect(() => {
     async function load() {
@@ -103,6 +107,8 @@ export default function CheckoutLayout({
           setLoading,
           deliveryOption,
           setDeliveryOption,
+          userFormData,
+          setUserFormData,
         }}
       >
         {children}
