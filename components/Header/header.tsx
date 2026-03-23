@@ -13,6 +13,13 @@ const Header = () => {
 
         <nav className="flex items-center gap-6 text-sm font-medium">
           <Link
+            href="/about"
+            className="text-zinc-300 hover:text-white transition"
+          >
+            About Us
+          </Link>
+
+          <Link
             href="/bundles"
             className="text-zinc-300 hover:text-white transition"
           >
