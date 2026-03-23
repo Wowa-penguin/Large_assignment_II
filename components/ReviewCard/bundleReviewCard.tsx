@@ -43,13 +43,7 @@ const BundleReviewCard = ({
         {price * quantity} kr
       </p>
 
-      {/* <AddAndSubtract
-        id={id}
-        type={CartItemType.Bundle}
-        count={count}
-        setCount={setCount}
-        onQuantityChange={onQuantityChange}
-      /> */}
+      <p className="text-white font-medium">Quantity: {quantity}</p>
     </div>
   );
 };

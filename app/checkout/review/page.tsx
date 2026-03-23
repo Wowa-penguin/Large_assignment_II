@@ -1,8 +1,10 @@
 "use client";
 
 import { useContext } from "react";
+import { useRouter } from "next/navigation";
 
 import { CheckoutContext } from "../layout";
+import Error from "@/app/error";
 import { DeliveryOptions } from "@/types/dilivery";
 
 import BubbleReviewCard from "@/components/ReviewCard/bubblesReviewCard";
@@ -10,6 +12,7 @@ import BundleReviewCard from "@/components/ReviewCard/bundleReviewCard";
 
 export default function ReviewPage() {
   const context = useContext(CheckoutContext);
+  const router = useRouter();
 
   if (!context) {
     return;
@@ -18,56 +21,78 @@ export default function ReviewPage() {
   const { userFormData, deliveryOption, products, bundles } = context;
 
   const handleReviewComfirm = () => {
-    //
+    router.push("/checkout/success");
   };
 
-  console.log(products);
   return (
-    <div>
+    <div className="grid grid-cols-2 gap-5 mt-5 mr-5 ml-5">
       {deliveryOption === DeliveryOptions.Delivered && userFormData ? (
-        <div>
-          <p>{userFormData.name}</p>
-          <p>{userFormData.address}</p>
-          <p>{userFormData.city}</p>
-          <p>{userFormData.telephone}</p>
-          <p>{userFormData.postal}</p>
+        <div className="p-5 rounded-2xl bg-zinc-800 border border-zinc-700 shadow-md flex flex-col gap-4">
+          <p className="text-3xl font-semibold text-white">
+            {userFormData.name}
+          </p>
+          <p className="text-3xl font-semibold text-white">
+            {userFormData.address}
+          </p>
+          <p className="text-3xl font-semibold text-white">
+            {userFormData.city}
+          </p>
+          <p className="text-3xl font-semibold text-white">
+            {userFormData.telephone}
+          </p>
+          <p className="text-3xl font-semibold text-white">
+            {userFormData.postal}
+          </p>
           <button onClick={handleReviewComfirm}>confirm</button>
-          <div className="grid grid-rows-2 gap-3.5">
-            <div className="row-start-1 grid gap-1">
-              {products?.map((product) => (
-                <BubbleReviewCard
-                  key={product.id}
-                  id={product.id}
-                  name={product.name}
-                  description={product.description}
-                  price={product.price}
-                  image={product.image}
-                  quantity={product.quantity}
-                />
-              ))}
-            </div>
-            <div className="row-start-2">
-              {bundles?.map((bundle) => (
-                <BundleReviewCard
-                  key={bundle.id}
-                  id={bundle.id}
-                  name={bundle.name}
-                  products={bundle.products}
-                  quantity={bundle.quantity}
-                />
-              ))}
-            </div>
-          </div>
         </div>
       ) : DeliveryOptions.Pickup && userFormData ? (
-        <div>
-          <p>{userFormData.name}</p>
-          <p>{userFormData.telephone}</p>
+        <div className="p-5 rounded-2xl bg-zinc-800 border border-zinc-700 shadow-md flex flex-col gap-4">
+          <p className="text-3xl font-semibold text-white">
+            {userFormData.name}
+          </p>
+          <p className="text-3xl font-semibold text-white">
+            {userFormData.telephone}
+          </p>
           <button onClick={handleReviewComfirm}>confirm</button>
         </div>
       ) : (
-        <div>Error</div>
+        <Error
+          error={{
+            name: "Error",
+            message: "Invalid delivery option",
+            digest: "",
+          }}
+          reset={() => {
+            router.push("/checkout/info");
+          }}
+        />
       )}
+      <div className="grid grid-rows-2 gap-3.5">
+        <div className="row-start-1 grid gap-1">
+          {products?.map((product) => (
+            <BubbleReviewCard
+              key={product.id}
+              id={product.id}
+              name={product.name}
+              description={product.description}
+              price={product.price}
+              image={product.image}
+              quantity={product.quantity}
+            />
+          ))}
+        </div>
+        <div className="row-start-2">
+          {bundles?.map((bundle) => (
+            <BundleReviewCard
+              key={bundle.id}
+              id={bundle.id}
+              name={bundle.name}
+              products={bundle.products}
+              quantity={bundle.quantity}
+            />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

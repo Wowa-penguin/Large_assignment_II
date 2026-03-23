@@ -40,13 +40,7 @@ const BubbleReviewCard = ({
 
       <p className="text-white font-medium">{price * quantity} kr</p>
 
-      {/* <AddAndSubtract
-        id={id}
-        type={CartItemType.Bubble}
-        count={count}
-        setCount={setCount}
-        onQuantityChange={onQuantityChange}
-      /> */}
+      <p className="text-white font-medium">Quantity: {quantity}</p>
     </div>
   );
 };
